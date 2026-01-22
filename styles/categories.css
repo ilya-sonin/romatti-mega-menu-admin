@@ -1,0 +1,150 @@
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.category-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: 20px;
+  transition: var(--transition);
+  cursor: move;
+}
+
+.category-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.category-card.dragging {
+  opacity: 0.5;
+}
+
+.category-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  background: var(--color-bg-light);
+  border-radius: var(--border-radius);
+  flex-shrink: 0;
+}
+
+.category-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.category-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 4px;
+}
+
+.category-id {
+  font-size: 12px;
+  color: var(--color-text-light);
+  font-family: monospace;
+}
+
+.category-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.category-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.category-link {
+  padding: 4px 12px;
+  font-size: 12px;
+  background: var(--color-bg-light);
+  color: var(--color-text);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.btn-icon {
+  padding: 8px;
+  min-width: auto;
+}
+
+.btn-icon svg {
+  margin: 0;
+}
+
+.drag-handle {
+  cursor: move;
+  color: var(--color-text-light);
+  padding: 8px;
+}
+
+.drag-handle svg {
+  display: block;
+}
+
+.category-header {
+  position: relative;
+}
+
+.category-drag {
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: move;
+  color: var(--color-text-light);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.category-card:hover .category-drag {
+  opacity: 1;
+}
+
+.footer-link-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: var(--color-bg-light);
+  border-radius: var(--border-radius);
+  align-items: center;
+}
+
+.footer-link-info {
+  flex: 1;
+}
+
+.footer-link-text {
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: 2px;
+}
+
+.footer-link-url {
+  font-size: 12px;
+  color: var(--color-text-light);
+}

@@ -1,0 +1,82 @@
+.edit-form {
+  background: var(--color-white);
+  padding: 24px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(255, 221, 45, 0.1);
+}
+
+.form-input:disabled {
+  background: var(--color-bg-light);
+  cursor: not-allowed;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.form-row .form-input {
+  flex: 1;
+}
+
+.form-row .btn {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.link-item,
+.feature-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.link-item input,
+.feature-item input {
+  flex: 1;
+}
+
+.link-item .btn-danger,
+.feature-item .btn-danger {
+  padding: 10px;
+}
