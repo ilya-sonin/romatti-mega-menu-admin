@@ -218,6 +218,8 @@ romatti-mega-menu-admin/
 **Структура**:
 ```json
 {
+  "image": "assets/promo-image.svg",    // Опционально
+  "blobDecoration": "assets/blob.svg",  // Опционально
   "title": "Заголовок",
   "subtitle": "Подзаголовок",           // Опционально
   "features": [
@@ -232,9 +234,11 @@ romatti-mega-menu-admin/
 }
 ```
 
-**Пример**:
+**Пример с изображением**:
 ```json
 {
+  "image": "assets/promo-custom.svg",
+  "blobDecoration": "assets/blob-decoration.svg",
   "title": "Индивидуальное изготовление освещения",
   "subtitle": "Производим светильники по вашему дизайн-проекту",
   "features": [
@@ -247,6 +251,21 @@ romatti-mega-menu-admin/
     "url": "#"
   },
   "microtext": "PDF / · ответ 1 рабочий день"
+}
+```
+
+**Пример без изображения (только текст)**:
+```json
+{
+  "title": "Индивидуальное изготовление",
+  "subtitle": "Производим по вашему проекту",
+  "features": [
+    "Собственное производство"
+  ],
+  "button": {
+    "text": "Прислать проект",
+    "url": "#"
+  }
 }
 ```
 
@@ -564,6 +583,13 @@ romatti-mega-menu-admin/
 - `features` (минимум 1)
 - `button.text`
 - `button.url`
+
+### Опциональные поля rightPromo
+
+- `image` (паттерн: `^assets/.*\.(svg|png|jpg|webp)$`)
+- `blobDecoration` (паттерн: `^assets/.*\.svg$`)
+- `subtitle`
+- `microtext`
 
 ### Дополнительные проверки
 

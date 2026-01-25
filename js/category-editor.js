@@ -238,6 +238,8 @@ export class CategoryEditor {
       document.getElementById('hasRightPromo').checked = true;
       document.getElementById('rightPromoFields').style.display = 'block';
       
+      form.elements.rightPromoImage.value = category.rightPromo.image || '';
+      form.elements.rightPromoBlobDecoration.value = category.rightPromo.blobDecoration || '';
       form.elements.rightPromoTitle.value = category.rightPromo.title || '';
       form.elements.rightPromoSubtitle.value = category.rightPromo.subtitle || '';
       form.elements.rightPromoButtonText.value = category.rightPromo.button?.text || '';
@@ -417,6 +419,16 @@ export class CategoryEditor {
         url: form.elements.rightPromoButtonUrl.value.trim()
       }
     };
+    
+    const image = form.elements.rightPromoImage.value.trim();
+    if (image) {
+      promo.image = image;
+    }
+    
+    const blobDecoration = form.elements.rightPromoBlobDecoration.value.trim();
+    if (blobDecoration) {
+      promo.blobDecoration = blobDecoration;
+    }
     
     const microtext = form.elements.rightPromoMicrotext.value.trim();
     if (microtext) {
