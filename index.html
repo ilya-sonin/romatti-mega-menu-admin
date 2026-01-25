@@ -152,41 +152,118 @@
                     </svg>
                 </button>
             </div>
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-modal-tab="basic">Основное</button>
+                <button class="modal-tab" data-modal-tab="content">Контент</button>
+                <button class="modal-tab" data-modal-tab="promo">Промо-зона</button>
+            </div>
+            
             <form id="categoryForm" class="edit-form">
-                <div class="form-group">
-                    <label>ID категории <span class="required">*</span></label>
-                    <input type="text" name="id" class="form-input" placeholder="light" pattern="[a-z_-]+" required>
-                    <small>Только латиница, дефисы и подчеркивания</small>
+                <div class="modal-tab-content active" data-tab-content="basic">
+                    <div class="form-group">
+                        <label>ID категории <span class="required">*</span></label>
+                        <input type="text" name="id" class="form-input" placeholder="light" pattern="[a-z_-]+" required>
+                        <small>Только латиница, дефисы и подчеркивания</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Иконка <span class="required">*</span></label>
+                        <input type="text" name="icon" class="form-input" placeholder="assets/icon-light.svg" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Заголовок (с HTML) <span class="required">*</span></label>
+                        <input type="text" name="title" class="form-input" placeholder="Свет<br>и освещение" required>
+                        <small>Можно использовать &lt;br&gt; для переноса</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Заголовок (текст) <span class="required">*</span></label>
+                        <input type="text" name="titlePlain" class="form-input" placeholder="Свет и освещение" required>
+                    </div>
+                    <div class="form-group">
+                        <label>URL категории</label>
+                        <input type="text" name="url" class="form-input" placeholder="/catalog/light/">
+                        <small>Опционально. Делает заголовок кликабельным</small>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Иконка <span class="required">*</span></label>
-                    <input type="text" name="icon" class="form-input" placeholder="assets/icon-light.svg" required>
+
+                <div class="modal-tab-content" data-tab-content="content">
+                    <div class="form-group">
+                        <label>Формат контента</label>
+                        <select id="contentFormat" class="form-input">
+                            <option value="links">Простые ссылки</option>
+                            <option value="contentBlocks">Блоки контента</option>
+                        </select>
+                    </div>
+
+                    <div id="linksContent" class="content-format-section">
+                        <div class="form-group">
+                            <label>Ссылки</label>
+                            <div id="categoryLinksList"></div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="addLinkBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить ссылку
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="contentBlocksContent" class="content-format-section" style="display: none;">
+                        <div id="contentBlocksList"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="addContentBlockBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Добавить блок контента
+                        </button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Заголовок (с HTML) <span class="required">*</span></label>
-                    <input type="text" name="title" class="form-input" placeholder="Свет<br>и освещение" required>
-                    <small>Можно использовать &lt;br&gt; для переноса</small>
+
+                <div class="modal-tab-content" data-tab-content="promo">
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="hasRightPromo">
+                            Использовать специфичную промо-зону
+                        </label>
+                        <small>Если не указано, будет использоваться общая промо-зона</small>
+                    </div>
+
+                    <div id="rightPromoFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Заголовок</label>
+                            <input type="text" name="rightPromoTitle" class="form-input" placeholder="Индивидуальное изготовление">
+                        </div>
+                        <div class="form-group">
+                            <label>Подзаголовок</label>
+                            <input type="text" name="rightPromoSubtitle" class="form-input" placeholder="Описание">
+                        </div>
+                        <div class="form-group">
+                            <label>Преимущества</label>
+                            <div id="rightPromoFeaturesList"></div>
+                            <button type="button" class="btn btn-secondary btn-sm" id="addRightPromoFeatureBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить преимущество
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label>Текст кнопки</label>
+                            <input type="text" name="rightPromoButtonText" class="form-input" placeholder="Прислать проект">
+                        </div>
+                        <div class="form-group">
+                            <label>URL кнопки</label>
+                            <input type="text" name="rightPromoButtonUrl" class="form-input" placeholder="#">
+                        </div>
+                        <div class="form-group">
+                            <label>Микротекст</label>
+                            <input type="text" name="rightPromoMicrotext" class="form-input" placeholder="PDF / · ответ 1 рабочий день">
+                        </div>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Заголовок (текст) <span class="required">*</span></label>
-                    <input type="text" name="titlePlain" class="form-input" placeholder="Свет и освещение" required>
-                </div>
-                <div class="form-group">
-                    <label>URL категории</label>
-                    <input type="text" name="url" class="form-input" placeholder="/catalog/light/">
-                    <small>Опционально. Делает заголовок кликабельным</small>
-                </div>
-                <div class="form-group">
-                    <label>Ссылки <span class="required">*</span></label>
-                    <div id="categoryLinksList"></div>
-                    <button type="button" class="btn btn-secondary btn-sm" id="addLinkBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="12" y1="5" x2="12" y2="19"/>
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                        </svg>
-                        Добавить ссылку
-                    </button>
-                </div>
+
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" id="cancelCategoryBtn">Отмена</button>
                     <button type="submit" class="btn btn-primary">Сохранить</button>

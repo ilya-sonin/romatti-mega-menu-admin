@@ -1,57 +1,4 @@
 export class Validator {
-  constructor() {
-    this.schema = {
-      categories: {
-        type: 'array',
-        required: true,
-        minItems: 1,
-        maxItems: 10,
-        item: {
-          id: { type: 'string', required: true, pattern: /^[a-z_-]+$/ },
-          icon: { type: 'string', required: true, pattern: /^assets\/.*\.(svg|png|jpg)$/ },
-          title: { type: 'string', required: true },
-          titlePlain: { type: 'string', required: true },
-          url: { type: 'string', required: false },
-          links: {
-            type: 'array',
-            required: true,
-            minItems: 1,
-            item: {
-              text: { type: 'string', required: true },
-              url: { type: 'string', required: true }
-            }
-          }
-        }
-      },
-      promo: {
-        type: 'object',
-        required: true,
-        fields: {
-          image: { type: 'string', required: true },
-          blobDecoration: { type: 'string', required: true },
-          title: { type: 'string', required: true },
-          features: { type: 'array', required: true, minItems: 1 },
-          button: {
-            type: 'object',
-            required: true,
-            fields: {
-              text: { type: 'string', required: true },
-              url: { type: 'string', required: true }
-            }
-          }
-        }
-      },
-      footer: {
-        type: 'object',
-        required: true,
-        fields: {
-          left: { type: 'array', required: true },
-          right: { type: 'array', required: true }
-        }
-      }
-    };
-  }
-
   validate(data) {
     const errors = [];
 
@@ -86,17 +33,83 @@ export class Validator {
           errors.push({ path: `categories[${index}].titlePlain`, message: 'Обязательное поле' });
         }
 
-        if (!cat.links || !Array.isArray(cat.links) || cat.links.length === 0) {
-          errors.push({ path: `categories[${index}].links`, message: 'Должна быть хотя бы одна ссылка' });
+        if (cat.contentBlocks) {
+          if (!Array.isArray(cat.contentBlocks) || cat.contentBlocks.length === 0) {
+            errors.push({ path: `categories[${index}].contentBlocks`, message: 'Должен быть хотя бы один блок' });
+          } else {
+            cat.contentBlocks.forEach((block, blockIndex) => {
+              if (!block.type) {
+                errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].type`, message: 'Обязательное поле' });
+              } else if (!['main', 'special', 'collections', 'styles'].includes(block.type)) {
+                errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].type`, message: 'Неверный тип блока' });
+              }
+
+              if (!block.title) {
+                errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].title`, message: 'Обязательное поле' });
+              }
+
+              if (!Array.isArray(block.items) || block.items.length === 0) {
+                errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].items`, message: 'Должен быть хотя бы один элемент' });
+              } else {
+                block.items.forEach((item, itemIndex) => {
+                  if (block.type === 'collections') {
+                    if (!item.name) {
+                      errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].items[${itemIndex}].name`, message: 'Обязательное поле' });
+                    }
+                    if (!item.style) {
+                      errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].items[${itemIndex}].style`, message: 'Обязательное поле' });
+                    }
+                  } else {
+                    if (!item.text) {
+                      errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].items[${itemIndex}].text`, message: 'Обязательное поле' });
+                    }
+                  }
+
+                  if (!item.url) {
+                    errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].items[${itemIndex}].url`, message: 'Обязательное поле' });
+                  }
+                });
+              }
+
+              if (block.allLink) {
+                if (!block.allLink.text) {
+                  errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].allLink.text`, message: 'Обязательное поле' });
+                }
+                if (!block.allLink.url) {
+                  errors.push({ path: `categories[${index}].contentBlocks[${blockIndex}].allLink.url`, message: 'Обязательное поле' });
+                }
+              }
+            });
+          }
+        } else if (cat.links) {
+          if (!Array.isArray(cat.links) || cat.links.length === 0) {
+            errors.push({ path: `categories[${index}].links`, message: 'Должна быть хотя бы одна ссылка' });
+          } else {
+            cat.links.forEach((link, linkIndex) => {
+              if (!link.text) {
+                errors.push({ path: `categories[${index}].links[${linkIndex}].text`, message: 'Обязательное поле' });
+              }
+              if (!link.url) {
+                errors.push({ path: `categories[${index}].links[${linkIndex}].url`, message: 'Обязательное поле' });
+              }
+            });
+          }
         } else {
-          cat.links.forEach((link, linkIndex) => {
-            if (!link.text) {
-              errors.push({ path: `categories[${index}].links[${linkIndex}].text`, message: 'Обязательное поле' });
-            }
-            if (!link.url) {
-              errors.push({ path: `categories[${index}].links[${linkIndex}].url`, message: 'Обязательное поле' });
-            }
-          });
+          errors.push({ path: `categories[${index}]`, message: 'Должно быть указано links или contentBlocks' });
+        }
+
+        if (cat.rightPromo) {
+          if (!cat.rightPromo.title) {
+            errors.push({ path: `categories[${index}].rightPromo.title`, message: 'Обязательное поле' });
+          }
+          
+          if (!cat.rightPromo.button || !cat.rightPromo.button.text || !cat.rightPromo.button.url) {
+            errors.push({ path: `categories[${index}].rightPromo.button`, message: 'Кнопка должна иметь текст и URL' });
+          }
+          
+          if (!Array.isArray(cat.rightPromo.features) || cat.rightPromo.features.length === 0) {
+            errors.push({ path: `categories[${index}].rightPromo.features`, message: 'Должно быть хотя бы одно преимущество' });
+          }
         }
       });
     }
